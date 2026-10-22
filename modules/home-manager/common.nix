@@ -6,155 +6,165 @@
   ...
 }:
 {
+  options.common.alacritty.enable = lib.mkOption {
+    type = lib.types.bool;
+    default = true;
+    description = ''
+      Whether to install the nixpkgs alacritty package.
+
+      The nixpkgs build of alacritty needs nixGL to be able to start
+      (it cannot find a usable libGL on its own). Hosts that ship their
+      own system package (e.g. Fedora Asahi via dnf) should disable this
+      and use the system binary instead.
+    '';
+  };
+
   imports = [
-    ./syncthing.nix
     ./niri.nix
     ./develop.nix
     ./mime.nix
-    ./flatpak.nix
-    ./gaming.nix
   ];
 
-  programs.git = {
-    enable = true;
-    lfs.enable = true;
-    settings.user = {
-      name = "Petar Obradovic";
-      email = "perazmn@gmail.com";
+  config = {
+    programs.git = {
+      enable = true;
+      lfs.enable = true;
+      settings.user = {
+        name = "Petar Obradovic";
+        email = "perazmn@gmail.com";
+      };
+      includes = [
+        {
+          condition = "gitdir:~/dmz/";
+          path = "~/.gitconfig-decentrala";
+        }
+      ];
     };
-    includes = [
-      {
-        condition = "gitdir:~/dmz/";
-        path = "~/.gitconfig-decentrala";
-      }
-    ];
-  };
 
-  programs.ghostty = {
-    enable = true;
-    enableBashIntegration = true;
-  };
-
-  programs.starship.enable = true;
-  programs.zoxide.enable = true;
-  programs.lazygit.enable = true;
-  programs.fuzzel.enable = true;
-  programs.fzf.enable = true;
-
-  services.cliphist.enable = true;
-
-  programs.btop = {
-    enable = true;
-    settings = {
-      vim_keys = true;
+    programs.ghostty = {
+      enable = true;
+      enableBashIntegration = true;
     };
-  };
 
-  home.stateVersion = "25.11";
+    programs.starship.enable = true;
+    programs.zoxide.enable = true;
+    programs.lazygit.enable = true;
+    programs.fuzzel.enable = true;
+    programs.fzf.enable = true;
 
-  home.packages =
-    with pkgs;
-    [
-      # web
-      ungoogled-chromium
-      dino
-      ferdium
+    services.cliphist.enable = true;
 
-      # Dev tools
-      rustup
-      go
-      lua
-      python3
-      ripgrep
-      fd
-      opencode
-      stow
-      neovim
-      alacritty
-      vscode-with-extensions
-
-      # System utilities
-      wl-clipboard
-      wtype
-      bluetuith
-      fastfetch
-      sshfs
-      unzip
-      zip
-      p7zip
-      unrar
-      jq
-      file
-      dig
-      iperf3
-      nmap
-      claude-code
-
-      # Files & productivity
-      yazi
-      man
-      dust
-      keepassxc
-      thunar
-      awww
-      prettierd
-      libreoffice
-
-      # Media
-      kdePackages.okular
-      zathura
-      imv
-      mpv
-      pavucontrol
-      crosspipe
-      feishin
-
-      kdePackages.dolphin
-
-      qgroundcontrol
-      nodejs
-    ]
-    ++ [
-      stable.librewolf
-      kdePackages.qtsvg
-      kdePackages.kio
-      kdePackages.kio-fuse
-      kdePackages.kio-extras
-    ];
-
-  dconf.settings = {
-    "org/gnome/desktop/interface" = {
-      color-scheme = "prefer-dark";
+    programs.btop = {
+      enable = true;
+      settings = {
+        vim_keys = true;
+      };
     };
-  };
 
-  gtk = {
-    enable = true;
-    theme = {
-      name = "Adwaita-dark";
-      package = pkgs.gnome-themes-extra;
+    home.stateVersion = "25.11";
+
+    home.packages =
+      (with pkgs; [
+        # web
+        ungoogled-chromium
+        dino
+        ferdium
+
+        # Dev tools
+        rustup
+        go
+        lua
+        python3
+        ripgrep
+        fd
+        opencode
+        stow
+        neovim
+        vscode-with-extensions
+
+        # System utilities
+        wl-clipboard
+        wtype
+        bluetuith
+        fastfetch
+        sshfs
+        unzip
+        zip
+        p7zip
+        unrar
+        jq
+        file
+        dig
+        iperf3
+        nmap
+
+        # Files & productivity
+        yazi
+        man
+        dust
+        keepassxc
+        thunar
+        awww
+        prettierd
+        libreoffice
+
+        # Media
+        kdePackages.okular
+        zathura
+        imv
+        mpv
+        pavucontrol
+        crosspipe
+        feishin
+
+        kdePackages.dolphin
+
+        qgroundcontrol
+        nodejs
+      ])
+      ++ lib.optionals config.common.alacritty.enable [ pkgs.alacritty ]
+      ++ (with pkgs; [
+        stable.librewolf
+        kdePackages.qtsvg
+        kdePackages.kio
+        kdePackages.kio-fuse
+        kdePackages.kio-extras
+      ]);
+
+    dconf.settings = {
+      "org/gnome/desktop/interface" = {
+        color-scheme = "prefer-dark";
+      };
     };
-    iconTheme = {
-      name = "Papirus-Dark";
-      package = pkgs.papirus-icon-theme;
+
+    gtk = {
+      enable = true;
+      theme = {
+        name = "Adwaita-dark";
+        package = pkgs.gnome-themes-extra;
+      };
+      iconTheme = {
+        name = "Papirus-Dark";
+        package = pkgs.papirus-icon-theme;
+      };
+      gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
+      gtk4.extraConfig.gtk-application-prefer-dark-theme = 1;
+      gtk4.theme = config.gtk.theme;
     };
-    gtk3.extraConfig.gtk-application-prefer-dark-theme = 1;
-    gtk4.extraConfig.gtk-application-prefer-dark-theme = 1;
-    gtk4.theme = config.gtk.theme;
-  };
 
-  qt = {
-    enable = true;
-    platformTheme.name = "gtk3";
-    style = {
-      name = "breeze";
-      package = pkgs.kdePackages.breeze;
+    qt = {
+      enable = true;
+      platformTheme.name = "gtk3";
+      style = {
+        name = "breeze";
+        package = pkgs.kdePackages.breeze;
+      };
     };
-  };
 
-  home.sessionVariables = {
-    # EDITOR = "emacs";
-  };
+    home.sessionVariables = {
+      # EDITOR = "emacs";
+    };
 
-  programs.home-manager.enable = true;
+    programs.home-manager.enable = true;
+  };
 }
