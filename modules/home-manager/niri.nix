@@ -11,6 +11,13 @@ let
   screen_off_timeout = 600;
   suspend_timeout = 1200;
 
+  # A null package means the host provides swaylock (and its PAM integration).
+  swaylockCommand =
+    if config.programs.swaylock.package == null then
+      "/usr/bin/swaylock"
+    else
+      "${config.programs.swaylock.package}/bin/swaylock";
+
 in
 {
   options.niri.overrides = lib.mkOption {
@@ -46,7 +53,7 @@ in
       timeouts = [
         {
           timeout = lock_timeout;
-          command = "${pkgs.swaylock}/bin/swaylock -f";
+          command = "${swaylockCommand} -f";
         }
         {
           timeout = screen_off_timeout;
@@ -58,7 +65,7 @@ in
         }
       ];
       events = {
-        "before-sleep" = "${pkgs.swaylock}/bin/swaylock -f";
+        "before-sleep" = "${swaylockCommand} -f";
       };
     };
 

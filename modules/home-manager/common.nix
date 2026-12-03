@@ -1,9 +1,8 @@
-{
-  config,
-  pkgs,
-  stable,
-  lib,
-  ...
+{ config
+, pkgs
+, stable
+, lib
+, ...
 }:
 {
   options.common.alacritty.enable = lib.mkOption {
@@ -16,6 +15,19 @@
       (it cannot find a usable libGL on its own). Hosts that ship their
       own system package (e.g. Fedora Asahi via dnf) should disable this
       and use the system binary instead.
+    '';
+  };
+
+  options.common.isNixOS = lib.mkOption {
+    type = lib.types.bool;
+    default = true;
+    description = ''
+      Whether this host runs NixOS.
+
+      Non-NixOS hosts (e.g. Fedora Asahi) should set this to false so that
+      NixOS-oriented packages and desktop integration are not installed via
+      Nix. Those hosts are expected to use their distro's native packages
+      instead.
     '';
   };
 
@@ -80,7 +92,8 @@
         opencode
         stow
         neovim
-        vscode-with-extensions
+        # vscode-with-extensions
+        vscode
 
         # System utilities
         wl-clipboard
@@ -109,7 +122,6 @@
         libreoffice
 
         # Media
-        kdePackages.okular
         zathura
         imv
         mpv
@@ -117,18 +129,19 @@
         crosspipe
         feishin
 
-        kdePackages.dolphin
-
-        qgroundcontrol
         nodejs
       ])
       ++ lib.optionals config.common.alacritty.enable [ pkgs.alacritty ]
-      ++ (with pkgs; [
+      ++ lib.optionals config.common.isNixOS (with pkgs; [
+        # NixOS-only packages
+        kdePackages.okular
+        kdePackages.dolphin
         stable.librewolf
         kdePackages.qtsvg
         kdePackages.kio
         kdePackages.kio-fuse
         kdePackages.kio-extras
+        qgroundcontrol
       ]);
 
     dconf.settings = {
@@ -136,8 +149,7 @@
         color-scheme = "prefer-dark";
       };
     };
-
-    gtk = {
+    gtk = lib.mkIf config.common.isNixOS {
       enable = true;
       theme = {
         name = "Adwaita-dark";
@@ -152,7 +164,7 @@
       gtk4.theme = config.gtk.theme;
     };
 
-    qt = {
+    qt = lib.mkIf config.common.isNixOS {
       enable = true;
       platformTheme.name = "gtk3";
       style = {

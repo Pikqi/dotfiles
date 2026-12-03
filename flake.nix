@@ -11,6 +11,10 @@ inputs = {
 	nix-flatpak = {
 		url = "github:gmodena/nix-flatpak";
 	};
+  noctalia = {
+		url = "github:noctalia-dev/noctalia";
+		inputs.nixpkgs.follows = "nixpkgs";
+	};
 };
 
 outputs =
@@ -42,7 +46,8 @@ outputs =
 						home-manager = {
 							useGlobalPkgs = true;
 							extraSpecialArgs = {
-								inherit stable nix-flatpak;
+								inherit self stable nix-flatpak;
+					      flakeRoot = ./.;
 							};
 							users.anon = ./hosts/${hostname}/home.nix;
 						};
@@ -58,7 +63,8 @@ outputs =
 					config.allowUnfree = true;
 				};
 				extraSpecialArgs = {
-					inherit stable nix-flatpak;
+					inherit self stable nix-flatpak;
+					flakeRoot = ./.;
 				};
 				modules = [ ./hosts/${hostname}/home.nix ];
 			};
@@ -120,7 +126,8 @@ outputs =
 					config.allowUnfree = true;
 				};
 				extraSpecialArgs = {
-					inherit stable nix-flatpak;
+					inherit self stable nix-flatpak;
+					flakeRoot = ./.;
 				};
 				modules = [ ./hosts/pivo/home.nix ];
 			};

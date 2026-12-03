@@ -1,9 +1,11 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 
 {
-  home.packages = with pkgs; [
-    jetbrains.idea-oss
-    docker-compose
-    perf
-  ];
+  config = lib.mkIf config.common.isNixOS {
+    home.packages = with pkgs; [
+      jetbrains.idea-oss
+      docker-compose
+      perf
+    ];
+  };
 }
