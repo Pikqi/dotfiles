@@ -305,8 +305,8 @@ window-rule {
 
 // Example: enable rounded corners for all windows.
 // (This example rule is commented out with a "/-" in front.)
-/-window-rule {
-    geometry-corner-radius 12
+window-rule {
+    geometry-corner-radius 9
     clip-to-geometry true
 }
 
@@ -344,15 +344,12 @@ binds {
     Alt+Space hotkey-overlay-title="switch window" { spawn-sh "~/.config/niri/scripts/switch-window.sh"; }
     Mod+Shift+Return hotkey-overlay-title="Zoxide: open directory" { spawn-sh "~/.config/niri/scripts/zoxide-fuzzel.sh"; }
     Alt+T hotkey-overlay-title="Tmux: attach session" { spawn-sh "~/.config/niri/scripts/tmux-fuzzel.sh"; }
-    Mod+X hotkey-overlay-title="System Actions" { spawn-sh "~/.config/niri/scripts/power-fuzzel.sh"; }
+    // Mod+X hotkey-overlay-title="System Actions" { spawn-sh "~/.config/niri/scripts/power-fuzzel.sh"; }
 
-    Mod+P hotkey-overlay-title="Run an Application: librewolf default" { spawn-sh "librewolf -P default"; }
-    Mod+O hotkey-overlay-title="Run an Application: librewolf faks" { spawn-sh "librewolf -P faks"; }
-    Mod+I hotkey-overlay-title="Run an Application: logseq" { spawn "logseq"; }
     Mod+Z hotkey-overlay-title="Run an Application: keepasxc" { spawn "/usr/bin/keepassxc"; }
     Mod+V hotkey-overlay-title="Clipboard history" { spawn-sh "~/.config/niri/scripts/cliphist-fuzzel.sh"; }
     Mod+Shift+T hotkey-overlay-title="btop" { spawn-sh "alacritty -e btop"; }
-    Mod+M hotkey-overlay-title="open music tmux" { spawn-sh "alacritty -e bash ~/.config/scripts/tmux-music.sh"; }
+    Mod+Shift+M hotkey-overlay-title="open music tmux" { spawn-sh "alacritty -e bash ~/.config/scripts/tmux-music.sh"; }
 
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
     Mod+Shift+B { spawn-sh "pkill -USR1 waybar"; }
@@ -370,17 +367,15 @@ binds {
     // XF86AudioRaiseVolume allow-when-locked=true { spawn "swayosd-client" "--output-volume" "+5" "--max-volume" "120"; }
     // XF86AudioLowerVolume allow-when-locked=true { spawn "swayosd-client" "--output-volume" "-5" "--max-volume" "120"; }
     // XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
-    // XF86AudioMicMute     allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    // XF86AudioMicMute     allow-when-locked=true { spawn "wptl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
     // XF86MonBrightnessup     allow-when-locked=true { spawn-sh "swayosd-client --brightness +5; ddcutil setvcp 10 + 5"; }
     // XF86MonBrightnessdown     allow-when-locked=true { spawn-sh "swayosd-client --min-brightness 0 --brightness -5; ddcutil setvcp 10 - 5"; }
 
 		// Noctalia binds
 
-    // Core Noctalia binds
     Mod+Backspace { spawn-sh "noctalia msg panel-toggle launcher"; }
-    // Mod+S { spawn-sh "noctalia msg panel-toggle control-center"; }
+    Mod+O { spawn-sh "noctalia msg panel-toggle control-center"; }
     Mod+Shift+Comma { spawn-sh "noctalia msg settings-toggle"; }
-    Alt+Tab { spawn-sh "noctalia msg window-switcher hold"; }
     Alt+Shift+Tab { spawn-sh "noctalia msg window-switcher hold reverse"; }
     // Niri has a built-in window switcher you might want to try it to see which one you prefer.
 
@@ -388,9 +383,18 @@ binds {
     XF86AudioRaiseVolume { spawn-sh "noctalia msg volume-up"; }
     XF86AudioLowerVolume { spawn-sh "noctalia msg volume-down"; }
     XF86AudioMute { spawn-sh "noctalia msg volume-mute"; }
+    XF86AudioMicMute { spawn-sh "noctalia msg mic-mute"; }
     XF86MonBrightnessUp { spawn-sh "noctalia msg brightness-up"; }
     XF86MonBrightnessDown { spawn-sh "noctalia msg brightness-down"; }
 
+    XF86AudioPlay { spawn-sh "noctalia msg media toggle"; }
+    XF86AudioPrev { spawn-sh "noctalia msg media previous"; }
+    XF86AudioNext { spawn-sh "noctalia msg media next"; }
+    // XF86AudioMicMute { spawn-sh "noctalia msg mic-mute"; }
+
+
+    Mod+X hotkey-overlay-title="System Actions" { spawn-sh "noctalia msg panel-toggle session"; }
+    Mod+Shift+W hotkey-overlay-title="Toggle desktop widgets" { spawn-sh "noctalia msg desktop-widgets-toggle"; }
 
 
     Mod+F1 allow-when-locked=true repeat=true cooldown-ms=250 { spawn-sh "~/.config/niri/scripts/tdp.sh down"; }
@@ -543,8 +547,6 @@ binds {
     Mod+S { focus-workspace "chat";}
     Mod+A { focus-workspace-previous;}
     // Mod+Shift+M { spawn "bash" "-c" "niri msg action unset-workspace-name \"main\" && niri msg action set-workspace-name \"main\""; }
-    // Mod+M { focus-workspace "main"; }
-
     // Alternatively, there are commands to move just a single window:
     // Mod+Ctrl+1 { move-window-to-workspace 1; }
 
@@ -632,6 +634,45 @@ binds {
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
+}
+
+
+/* Apps: blur them all without xray so it looks more realistic. */
+window-rule {
+  background-effect {
+    blur true
+    xray false
+  }
+}
+
+/*
+  Noctalia
+  Disable xray on all our surfaces so it looks more realistic.
+  Noctalia publishes blur regions automatically when ext-background-effects is available.
+*/
+layer-rule {
+  match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+  background-effect {
+    xray false
+    // blur false
+  }
+}
+
+/* Enable blur on noctalia's window switcher and disable xray. */
+layer-rule {
+    match namespace="noctalia-window-switcher"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+/* You can also fine-tune the blur effect globally. */
+blur {
+  passes 2        // more passes = stronger blur (default: 3)
+  offset 2.0      // sample distance per pass (default: 3.0)
+  noise 0.02      // grain overlay (default: 0.02)
+  saturation 1.2  // color saturation boost (default: 1.5)
 }
 
 include optional=true "override.kdl"

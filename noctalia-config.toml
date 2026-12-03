@@ -2,24 +2,90 @@
 ui_scale = 1.1000000089406967
 
 [bar.default]
+background_opacity = 0.84999998100101948
+center = []
+end = [
+    "media",
+    "notifications",
+    "clipboard",
+    "network",
+    "bluetooth",
+    "volume",
+    "brightness",
+    "battery",
+    "tray",
+    "session"
+]
 margin_ends = 0
 scale = 1.1000000089406967
+start = [ "clock", "workspaces", "keyboard_layout", "weather" ]
 thickness = 36
 
+    [bar.default.dead_zone.actions]
+    left = "panel-toggle control-center home"
+
+[brightness]
+enable_ddcutil = true
+
+[calendar]
+enabled = true
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "caffeine"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "power_profile"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "dark_mode"
+
 [desktop_widgets]
+enabled = false
 schema_version = 2
-widget_order = []
+widget_order = [ "desktop-widget-0000000000000002", "desktop-widget-0000000000000001" ]
 
     [desktop_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
 
-    [desktop_widgets.widget]
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 418.0
+    cy = 353.5
+    output = "eDP-1"
+    placement_height = 1091.0
+    placement_width = 1680.0
+    rotation = 0.0
+    type = "clock"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000002]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 405.20001220703125
+    cy = 643.0
+    output = "eDP-1"
+    placement_height = 1091.0
+    placement_width = 1680.0
+    rotation = 0.0
+    type = "calendar"
 
 [dock]
 auto_hide = true
 layer = "overlay"
+
+[location]
+address = "Belgrade, Serbia"
 
 [lockscreen_widgets]
 enabled = false
@@ -59,12 +125,24 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
         show_unlock_hint = true
         show_weather = true
 
+[nightlight]
+temperature_day = 9100
+temperature_night = 5200
+
+[osd]
+background_opacity = 0.84999998100101948
+
 [shell]
 niri_overview_type_to_launch_enabled = true
 
+    [shell.panel]
+    control_center_placement = "floating"
+    open_near_click_control_center = true
+    transparency_mode = "soft"
+
 [theme]
 builtin = "Gruvbox"
-mode = "dark"
+mode = "auto"
 source = "builtin"
 
 [wallpaper]
@@ -76,3 +154,14 @@ enabled = true
 
     [wallpaper.last]
     path = "/home/anon/Pictures/wallpaper.png"
+
+[widget.keyboard_layout]
+display = "full"
+hide_when_single_layout = true
+
+[widget.sysmon]
+stat = "ram_pct"
+
+[widget.workspaces]
+hide_when_empty = true
+labels_only_when_occupied = true
