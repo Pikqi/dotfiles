@@ -1,23 +1,11 @@
-{ config
-, pkgs
-, stable
-, lib
-, ...
+{
+  config,
+  pkgs,
+  stable,
+  lib,
+  ...
 }:
 {
-  options.common.alacritty.enable = lib.mkOption {
-    type = lib.types.bool;
-    default = true;
-    description = ''
-      Whether to install the nixpkgs alacritty package.
-
-      The nixpkgs build of alacritty needs nixGL to be able to start
-      (it cannot find a usable libGL on its own). Hosts that ship their
-      own system package (e.g. Fedora Asahi via dnf) should disable this
-      and use the system binary instead.
-    '';
-  };
-
   options.common.isNixOS = lib.mkOption {
     type = lib.types.bool;
     default = true;
@@ -131,18 +119,21 @@
 
         nodejs
       ])
-      ++ lib.optionals config.common.alacritty.enable [ pkgs.alacritty ]
-      ++ lib.optionals config.common.isNixOS (with pkgs; [
-        # NixOS-only packages
-        kdePackages.okular
-        kdePackages.dolphin
-        stable.librewolf
-        kdePackages.qtsvg
-        kdePackages.kio
-        kdePackages.kio-fuse
-        kdePackages.kio-extras
-        qgroundcontrol
-      ]);
+      ++ lib.optionals config.common.isNixOS (
+        with pkgs;
+        [
+          # NixOS-only packages
+          kdePackages.okular
+          kdePackages.dolphin
+          stable.librewolf
+          kdePackages.qtsvg
+          kdePackages.kio
+          kdePackages.kio-fuse
+          kdePackages.kio-extras
+          qgroundcontrol
+          alacritty
+        ]
+      );
 
     dconf.settings = {
       "org/gnome/desktop/interface" = {
