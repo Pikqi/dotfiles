@@ -38,6 +38,10 @@ in
     xdg.configFile."niri/override.kdl".text = config.niri.overrides;
 
     programs.swaylock = {
+      # Non-NixOS hosts must use the system swaylock: the Nix build links
+      # Nix's linux-pam, whose pam_unix.so hardcodes the NixOS-only
+      # /run/wrappers/bin/unix_chkpwd, so password verification fails.
+      package = lib.mkIf (!config.common.isNixOS) null;
       enable = true;
       settings = {
         show-failed-attempts = true;

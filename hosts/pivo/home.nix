@@ -21,8 +21,6 @@
   # The nixpkgs build of alacritty refuses to start without nixGL,
   # so this host uses the system (dnf) package instead.
   common.alacritty.enable = false;
-  # Use Fedora's swaylock and PAM stack for password authentication.
-  programs.swaylock.package = null;
 
   niri.overrides = ''
     output "eDP-1" {
