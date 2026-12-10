@@ -351,7 +351,7 @@ binds {
     // Mod+X hotkey-overlay-title="System Actions" { spawn-sh "~/.config/niri/scripts/power-fuzzel.sh"; }
 
     Mod+Z hotkey-overlay-title="Run an Application: keepasxc" { spawn "/usr/bin/keepassxc"; }
-    Mod+V hotkey-overlay-title="Clipboard history" { spawn-sh "~/.config/niri/scripts/cliphist-fuzzel.sh"; }
+    // Mod+V hotkey-overlay-title="Clipboard history" { spawn-sh "~/.config/niri/scripts/cliphist-fuzzel.sh"; }
     Mod+Shift+T hotkey-overlay-title="btop" { spawn-sh "alacritty -e btop"; }
     Mod+Shift+M hotkey-overlay-title="open music tmux" { spawn-sh "alacritty -e bash ~/.config/scripts/tmux-music.sh"; }
 
@@ -398,6 +398,7 @@ binds {
     XF86AudioPrev { spawn-sh "noctalia msg media previous"; }
     XF86AudioNext { spawn-sh "noctalia msg media next"; }
     // XF86AudioMicMute { spawn-sh "noctalia msg mic-mute"; }
+		Mod+V { spawn-sh "noctalia msg panel-toggle clipboard"; }
 
 
     Mod+X hotkey-overlay-title="System Actions" { spawn-sh "noctalia msg panel-toggle session"; }
