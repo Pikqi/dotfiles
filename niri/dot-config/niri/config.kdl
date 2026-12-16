@@ -346,7 +346,7 @@ binds {
     // Mod+Backspace hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
 
     Alt+Space hotkey-overlay-title="switch window" { spawn-sh "~/.config/niri/scripts/switch-window.sh"; }
-    Mod+Shift+Return hotkey-overlay-title="Zoxide: open directory" { spawn-sh "~/.config/niri/scripts/zoxide-fuzzel.sh"; }
+    Mod+Shift+Return hotkey-overlay-title="Focus a Terminal: Alacritty" { spawn-sh "~/.config/niri/scripts/cycle-app.sh Alacritty alacritty"; }
     Alt+T hotkey-overlay-title="Tmux: attach session" { spawn-sh "~/.config/niri/scripts/tmux-fuzzel.sh"; }
     // Mod+X hotkey-overlay-title="System Actions" { spawn-sh "~/.config/niri/scripts/power-fuzzel.sh"; }
 
@@ -357,8 +357,11 @@ binds {
 
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
     Mod+Shift+B { spawn-sh "pkill -USR1 waybar"; }
-		Mod+P { spawn-sh "helium-browser --profile-directory=Default"; }
-		Mod+O { spawn-sh "helium-browser --profile-directory=\"Profile 1\""; }
+		Mod+P hotkey-overlay-title="Helium: focus Default profile" { spawn-sh "~/.config/niri/scripts/helium-profile.sh Default"; }
+		Mod+O hotkey-overlay-title="Helium: focus Profile 1" { spawn-sh "~/.config/niri/scripts/helium-profile.sh 'Profile 1'"; }
+
+		Mod+Shift+P hotkey-overlay-title="Helium: new Default window" { spawn-sh "~/.config/niri/scripts/helium-profile.sh --new Default"; }
+		Mod+Shift+O hotkey-overlay-title="Helium: new Profile 1 window" { spawn-sh "~/.config/niri/scripts/helium-profile.sh --new 'Profile 1'"; }
 
     // Mod+N { spawn "swaync-client" "-t"; }
     Mod+Shift+N { spawn "notify-send" "Test Notification" "Odit et quas laborum. Voluptatem et labore iusto aliquid atque accusamus fugiat. Cumque nobis et sint possimus. Qui nesciunt explicabo assumenda laborum ducimus aspernatur. Facere ut saepe praesentium quia reiciendis iusto. Expedita consectetur iure officia id iste aut porro sed." "-i" "firefox"; }
@@ -487,10 +490,10 @@ binds {
     // Mod+Ctrl+Page_Down { move-window-to-workspace-down; }
     // ...
 
-    Mod+Shift+Page_Down { move-workspace-down; }
-    Mod+Shift+Page_Up   { move-workspace-up; }
-    Mod+Shift+U         { move-workspace-down; }
-    Mod+Shift+I         { move-workspace-up; }
+    // Mod+Shift+Page_Down { move-workspace-down; }
+    // Mod+Shift+Page_Up   { move-workspace-up; }
+    // Mod+Shift+U         { move-workspace-down; }
+    // Mod+Shift+I         { move-workspace-up; }
 
     // You can bind mouse wheel scroll ticks using the following syntax.
     // These binds will change direction based on the natural-scroll setting.
@@ -641,7 +644,7 @@ binds {
 
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
-    Mod+Shift+P { power-off-monitors; }
+    Mod+Shift+U { power-off-monitors; }
 }
 
 
